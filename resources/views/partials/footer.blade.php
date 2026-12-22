@@ -1,23 +1,43 @@
-<footer class="md-footer mt-5">
+
+<footer class="md-footer">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div>
-                <div class="brand d-flex align-items-center gap-2">
-                    <span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#FFC933,#C88E00);color:#0B0C0F;font-weight:900;display:inline-flex;align-items:center;justify-content:center;">М</span>
+
+        <div class="footer-main">
+            <div class="footer-brand-block">
+                <a href="{{ route('home') }}" class="brand">
+                    <span class="footer-brand-mark">М</span>
                     мастер<span>дом</span>
-                </div>
-                <p class="small mb-0 mt-2">Drive with confidence. Платформа проверенных мастеров.</p>
+                </a>
+
+                <p>
+                    Платформа, которая соединяет<br>
+                    людей и профессионалов.
+                </p>
             </div>
-            <div class="d-flex gap-4">
+
+            <div class="footer-column">
+                <span class="footer-heading">НАВИГАЦИЯ</span>
+                <a href="{{ route('home') }}">Главная</a>
+                <a href="{{ route('services.index') }}">Услуги</a>
+                <a href="{{ route('executors.index') }}">Исполнители</a>
+            </div>
+
+            <div class="footer-column">
+                <span class="footer-heading">ИНФОРМАЦИЯ</span>
                 <a href="{{ route('how') }}">О сервисе</a>
-                <a href="{{ route('contacts') }}">Поддержка</a>
-                <a href="{{ route('executors.index') }}">Мастера</a>
+                <a href="{{ route('contacts') }}">Контакты</a>
+            </div>
+
+            <div class="footer-number">
+                МД<span>.</span>
+                <small>ВАШ ПРОЕКТ НАЧИНАЕТСЯ ЗДЕСЬ</small>
             </div>
         </div>
-        <hr class="my-3">
-        <div class="d-flex justify-content-between flex-wrap gap-2">
-            <span>&copy; {{ date('Y') }} МАСТЕРДОМ</span>
-            <span>LARAVEL · BOOTSTRAP 6</span>
+
+        <div class="footer-bottom">
+            <span>© {{ date('Y') }} МАСТЕРДОМ</span>
+            <span>ПЛАТФОРМА УСЛУГ</span>
+            <a href="{{ route('home') }}">ВВЕРХ ↑</a>
         </div>
     </div>
 </footer>

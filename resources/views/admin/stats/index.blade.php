@@ -2,8 +2,11 @@
 @section('title', 'Статистика платформы')
 
 @section('content')
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h1 class="mb-0">Статистика платформы</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <div class="section-kicker">Админ-панель</div>
+            <h1 class="mb-0">Статистика платформы</h1>
+        </div>
         <form method="GET" class="d-flex gap-2">
             <select name="period" class="form-select" onchange="this.form.submit()">
                 <option value="all" @selected($period==='all')>Весь период</option>
@@ -15,56 +18,73 @@
         </form>
     </div>
 
-    <div class="md-grid md-grid-4 mb-4">
-        <div class="card"><div class="card-body">
-                <p class="text-muted mb-1 small">Заказчиков</p>
-                <h2 class="mb-0">{{ $customersCount }}</h2>
-            </div></div>
-        <div class="card"><div class="card-body">
-                <p class="text-muted mb-1 small">Исполнителей</p>
-                <h2 class="mb-0">{{ $executorsCount }}</h2>
-                <div class="small text-muted">прошли модерацию: {{ $approvedExecutors }}</div>
-            </div></div>
-        <div class="card"><div class="card-body">
-                <p class="text-muted mb-1 small">Заявок за период</p>
-                <h2 class="mb-0">{{ $ordersTotal }}</h2>
-            </div></div>
-        <div class="card"><div class="card-body">
-                <p class="text-muted mb-1 small">Средний рейтинг</p>
-                <h2 class="mb-0">★ {{ $avgRating }}</h2>
-            </div></div>
-    </div>
-
-    <div class="md-grid md-grid-4 mb-4">
-        <div class="card"><div class="card-body">
-                <p class="text-muted mb-1 small">Открытых заявок</p>
-                <h2 class="mb-0">{{ $ordersOpen }}</h2>
-            </div></div>
-        <div class="card"><div class="card-body">
-                <p class="text-muted mb-1 small">Активных заказов</p>
-                <h2 class="mb-0">{{ $ordersActive }}</h2>
-            </div></div>
-        <div class="card"><div class="card-body">
-                <p class="text-muted mb-1 small">Завершено</p>
-                <h2 class="mb-0">{{ $ordersCompleted }}</h2>
-            </div></div>
-        <div class="card"><div class="card-body">
-                <p class="text-muted mb-1 small">Отменено</p>
-                <h2 class="mb-0">{{ $ordersCancelled }}</h2>
-            </div></div>
-    </div>
-
-    <div class="md-grid md-grid-2 mb-4">
-        <div class="card">
-            <div class="card-header">Заявки по статусам</div>
+    <div class="stats-grid mb-4">
+        <div class="card stat-tile">
             <div class="card-body">
-                <canvas id="statusChart" height="220"></canvas>
+                <p class="stat-label">Заказчиков</p>
+                <h2 class="stat-value">{{ $customersCount }}</h2>
             </div>
         </div>
-        <div class="card">
+        <div class="card stat-tile">
+            <div class="card-body">
+                <p class="stat-label">Исполнителей</p>
+                <h2 class="stat-value">{{ $executorsCount }}</h2>
+                <div class="stat-sub">прошли модерацию: {{ $approvedExecutors }}</div>
+            </div>
+        </div>
+        <div class="card stat-tile">
+            <div class="card-body">
+                <p class="stat-label">Заявок за период</p>
+                <h2 class="stat-value">{{ $ordersTotal }}</h2>
+            </div>
+        </div>
+        <div class="card stat-tile">
+            <div class="card-body">
+                <p class="stat-label">Средний рейтинг</p>
+                <h2 class="stat-value">★ {{ $avgRating }}</h2>
+            </div>
+        </div>
+        <div class="card stat-tile">
+            <div class="card-body">
+                <p class="stat-label">Открытых заявок</p>
+                <h2 class="stat-value">{{ $ordersOpen }}</h2>
+            </div>
+        </div>
+        <div class="card stat-tile">
+            <div class="card-body">
+                <p class="stat-label">Активных заказов</p>
+                <h2 class="stat-value">{{ $ordersActive }}</h2>
+            </div>
+        </div>
+        <div class="card stat-tile">
+            <div class="card-body">
+                <p class="stat-label">Завершено</p>
+                <h2 class="stat-value">{{ $ordersCompleted }}</h2>
+            </div>
+        </div>
+        <div class="card stat-tile">
+            <div class="card-body">
+                <p class="stat-label">Отменено</p>
+                <h2 class="stat-value">{{ $ordersCancelled }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="card chart-card">
+            <div class="card-header">Заявки по статусам</div>
+            <div class="card-body">
+                <div class="chart-box">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="card chart-card">
             <div class="card-header">Популярные категории</div>
             <div class="card-body">
-                <canvas id="categoryChart" height="220"></canvas>
+                <div class="chart-box">
+                    <canvas id="categoryChart"></canvas>
+                </div>
             </div>
         </div>
     </div>
@@ -84,7 +104,14 @@
                     }]
                 },
                 options: {
-                    plugins: { legend: { labels: { color: '#cbd5e1' } } }
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#929292', boxWidth: 10, padding: 12 }
+                        }
+                    }
                 }
             });
         }
@@ -98,15 +125,24 @@
                     datasets: [{
                         label: 'Заявок',
                         data: @json($catData),
-                        backgroundColor: 'rgba(52, 211, 153, 0.6)',
-                        borderRadius: 8
+                        backgroundColor: 'rgba(211,59,50,0.75)',
+                        borderRadius: 4
                     }]
                 },
                 options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                        y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' }, beginAtZero: true }
+                        x: {
+                            ticks: { color: '#929292', maxRotation: 0, autoSkip: true },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: { color: '#929292' },
+                            grid: { color: 'rgba(255,255,255,0.06)' },
+                            beginAtZero: true
+                        }
                     }
                 }
             });

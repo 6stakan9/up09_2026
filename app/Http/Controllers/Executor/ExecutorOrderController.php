@@ -31,10 +31,10 @@ class ExecutorOrderController extends Controller
             $query->where('city', 'like', '%' . $request->city . '%');
         }
         if ($request->filled('budget_min')) {
-            $query->where('budget_max', '>=', $request->budget_min);
+            $query->where('budget_min', '>=', $request->budget_min);
         }
         if ($request->filled('budget_max')) {
-            $query->where('budget_min', '<=', $request->budget_max);
+            $query->where('budget_max', '<=', $request->budget_max);
         }
         if ($request->filled('date_from')) {
             $query->whereDate('created_at', '>=', $request->date_from);

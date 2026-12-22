@@ -1,156 +1,437 @@
+
 @extends('layouts.app')
 @section('title', 'Главная')
 
 @section('content')
-    <section class="md-hero">
-        <div class="section-kicker">Платформа проверенных мастеров</div>
-        <h1 class="mb-3">ПРЕМИАЛЬНЫЙ РЕМОНТ<br>И <span>ПРОВЕРЕННЫЕ МАСТЕРА</span></h1>
-        <p class="md-hero-lead">
-            Платформа для заказа строительных, ремонтных и бытовых услуг.
-            Сравнивайте предложения, контролируйте этапы и выбирайте лучших.
-        </p>
 
-        <form method="GET" action="{{ route('search') }}" class="md-search-deck">
-            <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Что нужно сделать?">
-            <select name="category_id" class="form-select">
-                <option value="">Все категории</option>
-                @foreach($categories as $cat)
-                    <option value="{{ $cat->id }}" @selected(request('category_id') == $cat->id)>{{ $cat->name }}</option>
-                @endforeach
-            </select>
-            <input type="text" name="city" value="{{ request('city') }}" class="form-control" placeholder="Ваш город">
-            <button type="submit" class="btn btn-primary">Найти мастера →</button>
+    {{-- 00 / HERO --}}
+    <section class="editorial-hero">
+        <div class="editorial-hero-top">
+            <span>МД / ПЛАТФОРМА УСЛУГ</span>
+            <span>НАЙДИТЕ СВОЕГО МАСТЕРА — 2026</span>
+        </div>
+
+        <div class="editorial-hero-layout">
+            <div class="editorial-hero-content">
+                <div class="section-kicker">Ремонт. Строительство. Мастерство.</div>
+
+                <h1>
+                    ПРОСТРАНСТВО<br>
+                    ДЛЯ <span>НОВЫХ</span><br>
+                    РЕШЕНИЙ<span class="red-dot">.</span>
+                </h1>
+
+                <p class="editorial-lead">
+                    Находите специалистов, сравнивайте предложения
+                    и воплощайте идеи в реальность.
+                    Всё для вашего пространства — в одном месте.
+                </p>
+
+                <a href="{{ route('services.index') }}" class="editorial-link">
+                    <span>НАЙТИ МАСТЕРА</span>
+                    <span class="editorial-arrow">↗</span>
+                </a>
+            </div>
+
+            <div class="editorial-hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+                    alt="Современный интерьер"
+                >
+                <div class="image-index">01 — 04 / INTERIOR</div>
+                <div class="image-caption">
+                    <span>ПРОСТРАНСТВО</span>
+                    <span>КОТОРОЕ ВДОХНОВЛЯЕТ</span>
+                </div>
+                <div class="hero-image-marker">МД<span>↗</span></div>
+            </div>
+        </div>
+
+        <div class="editorial-hero-bottom">
+            <span>НАДЁЖНЫЕ СПЕЦИАЛИСТЫ</span>
+            <span class="hero-bottom-line"></span>
+            <span>ОТ ИДЕИ ДО РЕЗУЛЬТАТА</span>
+            <span>↓ ЛИСТАЙТЕ</span>
+        </div>
+    </section>
+
+    {{-- 01 / SEARCH --}}
+    <section class="editorial-search-section">
+        <div class="editorial-section-label">
+            <span>01 / ПОИСК</span>
+            <span>ЧТО ВАМ НУЖНО СДЕЛАТЬ?</span>
+        </div>
+
+        <form method="GET" action="{{ route('search') }}" class="editorial-search">
+            <div class="search-field">
+                <label>УСЛУГА ИЛИ ЗАДАЧА</label>
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ request('q') }}"
+                    placeholder="Например, ремонт ванной..."
+                >
+            </div>
+
+            <div class="search-field">
+                <label>КАТЕГОРИЯ</label>
+                <select name="category_id">
+                    <option value="">Все категории</option>
+                    @foreach($categories as $cat)
+                        <option value="{{ $cat->id }}" @selected(request('category_id') == $cat->id)>
+                            {{ $cat->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="search-field">
+                <label>ВАШ ГОРОД</label>
+                <input
+                    type="text"
+                    name="city"
+                    value="{{ request('city') }}"
+                    placeholder="Город"
+                >
+            </div>
+
+            <button type="submit" class="editorial-search-button">
+                НАЙТИ <span>↗</span>
+            </button>
         </form>
     </section>
 
-    {{-- Мостовые карточки (половина внутри хиро, половина снаружи) --}}
-    <div class="md-bridge">
-        <div class="md-bridge-item">
-            <h5>Опыт и надёжность</h5>
-            <p>Проверенные мастера с отзывами и реальными кейсами.</p>
+    {{-- 02 / INTRO --}}
+    <section class="editorial-intro">
+        <div class="editorial-section-label">
+            <span>02 / О ПЛАТФОРМЕ</span>
+            <span>МЫ УПРОЩАЕМ СЛОЖНОЕ</span>
         </div>
-        <div class="md-bridge-item is-gold">
-            <h5>Поддержка 24/7</h5>
-            <p>Контроль этапов и помощь на каждом шаге заказа.</p>
-        </div>
-        <div class="md-bridge-item">
-            <h5>Бесплатная консультация</h5>
-            <p>Поможем выбрать исполнителя и составить смету.</p>
-        </div>
-    </div>
 
-    <div class="d-flex justify-content-between align-items-end mb-3">
-        <div>
-            <div class="section-kicker">Почему МастерДом</div>
-            <h2 class="mb-0">ПОЧЕМУ ВЫБИРАЮТ НАС</h2>
-        </div>
-    </div>
+        <div class="editorial-intro-layout">
+            <h2>
+                ХОРОШИЙ<br>
+                РЕМОНТ<br>
+                НАЧИНАЕТСЯ<br>
+                <span>С ВЫБОРА.</span>
+            </h2>
 
-    <div class="md-grid md-grid-4 mb-5">
-        <div class="md-service-tile">
-            <div class="tile-icon">✓</div>
-            <h5>Модерация мастеров</h5>
-            <p class="small text-muted mb-0">Каждый исполнитель проходит проверку перед допуском к заявкам.</p>
+            <div class="editorial-intro-text">
+                <div class="intro-number">МД — 2026</div>
+                <p>
+                    МастерДом объединяет заказчиков и специалистов
+                    в сфере ремонта, строительства и бытовых услуг.
+                </p>
+                <p>
+                    Мы помогаем находить исполнителей, сравнивать
+                    предложения, следить за ходом работ и получать
+                    понятный результат.
+                </p>
+                <a href="{{ route('how') }}" class="editorial-text-link">
+                    КАК ЭТО РАБОТАЕТ <span>↗</span>
+                </a>
+            </div>
         </div>
-        <div class="md-service-tile">
-            <div class="tile-icon">★</div>
-            <h5>Прозрачный рейтинг</h5>
-            <p class="small text-muted mb-0">Отзывы и оценки помогают выбрать надёжного специалиста.</p>
-        </div>
-        <div class="md-service-tile">
-            <div class="tile-icon">₽</div>
-            <h5>Сравнение смет</h5>
-            <p class="small text-muted mb-0">Получайте несколько предложений и выбирайте выгодное.</p>
-        </div>
-        <div class="md-service-tile">
-            <div class="tile-icon">⚙</div>
-            <h5>Этапы и контроль</h5>
-            <p class="small text-muted mb-0">Работа разбита на этапы, заказчик подтверждает выполнение.</p>
-        </div>
-    </div>
+    </section>
 
-    <div class="d-flex justify-content-between align-items-end mb-3">
-        <div>
-            <div class="section-kicker">Направления</div>
-            <h2 class="mb-0">ПОПУЛЯРНЫЕ УСЛУГИ</h2>
+    {{-- 03 / BENEFITS --}}
+    <section class="editorial-benefits">
+        <div class="editorial-section-label">
+            <span>03 / ПРИНЦИПЫ</span>
+            <span>ПОЧЕМУ МАСТЕРДОМ</span>
         </div>
-        <a href="{{ route('services.index') }}" class="mono small">Все категории →</a>
-    </div>
 
-    <div class="md-grid md-grid-4 mb-5">
-        @forelse($popularCategories as $cat)
-            <a href="{{ route('services.index', ['category_id' => $cat->id]) }}" class="md-service-tile text-reset text-decoration-none">
-                <div class="tile-icon">⚡</div>
-                <h5 class="mb-1">{{ $cat->name }}</h5>
-                <p class="small text-muted mb-0">Завершённых заказов: <span class="mono">{{ $cat->completed_count }}</span></p>
-            </a>
-        @empty
-            <div class="p-3 text-muted">Пока нет данных.</div>
-        @endforelse
-    </div>
+        <div class="editorial-benefit-grid">
+            <article class="editorial-benefit">
+                <span class="benefit-number">01</span>
+                <div class="benefit-symbol">↗</div>
+                <h3>ПРОВЕРЕННЫЕ<br>ИСПОЛНИТЕЛИ</h3>
+                <p>Профили специалистов, информация об опыте и отзывы заказчиков.</p>
+            </article>
 
-    <div class="d-flex justify-content-between align-items-end mb-3">
-        <div>
-            <div class="section-kicker">Нам доверяют</div>
-            <h2 class="mb-0">ПОПУЛЯРНЫЕ ИСПОЛНИТЕЛИ</h2>
+            <article class="editorial-benefit">
+                <span class="benefit-number">02</span>
+                <div class="benefit-symbol">≋</div>
+                <h3>ПОНЯТНЫЕ<br>ПРЕДЛОЖЕНИЯ</h3>
+                <p>Сравнивайте стоимость и условия работы перед выбором мастера.</p>
+            </article>
+
+            <article class="editorial-benefit">
+                <span class="benefit-number">03</span>
+                <div class="benefit-symbol">□</div>
+                <h3>КОНТРОЛЬ<br>РАБОТ</h3>
+                <p>Следите за этапами выполнения заказа и подтверждайте результат.</p>
+            </article>
+
+            <article class="editorial-benefit">
+                <span class="benefit-number">04</span>
+                <div class="benefit-symbol">＋</div>
+                <h3>ПОДДЕРЖКА<br>НА КАЖДОМ ЭТАПЕ</h3>
+                <p>Платформа помогает организовать взаимодействие заказчика и мастера.</p>
+            </article>
         </div>
-        <a href="{{ route('executors.index') }}" class="mono small">Все исполнители →</a>
-    </div>
+    </section>
 
-    <div class="md-grid md-grid-3 mb-5">
-        @forelse($popularExecutors as $ex)
-            <div class="card h-100">
-                <div class="card-body d-flex flex-column">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="md-avatar">{{ mb_substr($ex->fio, 0, 1) }}</div>
-                        <div>
-                            <h5 class="mb-0">{{ $ex->fio }}</h5>
-                            <div class="small text-muted">{{ $ex->city }}</div>
-                        </div>
+    {{-- 04 / HOW IT WORKS --}}
+    <section class="editorial-process">
+        <div class="editorial-section-label">
+            <span>04 / ПРОЦЕСС</span>
+            <span>ВСЁ ПРОСТО И ПОНЯТНО</span>
+        </div>
+
+        <div class="editorial-heading-row">
+            <h2>ОТ ЗАДАЧИ<br><span>К РЕЗУЛЬТАТУ.</span></h2>
+            <p>
+                Четыре понятных шага, которые помогают организовать
+                работу и найти подходящего специалиста.
+            </p>
+        </div>
+
+        <div class="process-line">
+            <span class="process-line-progress"></span>
+        </div>
+
+        <div class="editorial-process-grid">
+            <article class="process-step">
+                <div class="process-step-top">
+                    <span>ШАГ 01</span>
+                    <span>↗</span>
+                </div>
+                <h3>ОПИШИТЕ<br>ЗАДАЧУ</h3>
+                <p>Расскажите, что необходимо сделать, и укажите детали заказа.</p>
+                <span class="process-step-number">01</span>
+            </article>
+
+            <article class="process-step">
+                <div class="process-step-top">
+                    <span>ШАГ 02</span>
+                    <span>↗</span>
+                </div>
+                <h3>ПОЛУЧИТЕ<br>ПРЕДЛОЖЕНИЯ</h3>
+                <p>Изучите отклики и предложения заинтересованных исполнителей.</p>
+                <span class="process-step-number">02</span>
+            </article>
+
+            <article class="process-step">
+                <div class="process-step-top">
+                    <span>ШАГ 03</span>
+                    <span>↗</span>
+                </div>
+                <h3>ВЫБЕРИТЕ<br>МАСТЕРА</h3>
+                <p>Сравните профили, оценки и условия, а затем выберите специалиста.</p>
+                <span class="process-step-number">03</span>
+            </article>
+
+            <article class="process-step">
+                <div class="process-step-top">
+                    <span>ШАГ 04</span>
+                    <span>↗</span>
+                </div>
+                <h3>ПОЛУЧИТЕ<br>РЕЗУЛЬТАТ</h3>
+                <p>Следите за этапами выполнения заказа и завершите работу.</p>
+                <span class="process-step-number">04</span>
+            </article>
+        </div>
+    </section>
+
+    {{-- 05 / SERVICES --}}
+    <section class="editorial-services">
+        <div class="editorial-section-label">
+            <span>05 / НАПРАВЛЕНИЯ</span>
+            <a href="{{ route('services.index') }}">ВСЕ УСЛУГИ ↗</a>
+        </div>
+
+        <div class="editorial-heading-row">
+            <h2>ЧТО НУЖНО<br><span>СДЕЛАТЬ?</span></h2>
+            <p>Выберите направление и найдите специалиста для своей задачи.</p>
+        </div>
+
+        <div class="editorial-service-list">
+            @forelse($popularCategories as $index => $cat)
+                <a href="{{ route('services.index', ['category_id' => $cat->id]) }}" class="editorial-service-row">
+                    <span class="service-index">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                    <span class="service-name">{{ $cat->name }}</span>
+                    <span class="service-count">{{ $cat->completed_count }} ЗАКАЗОВ</span>
+                    <span class="service-arrow">↗</span>
+                </a>
+            @empty
+                <div class="editorial-empty">Пока нет доступных категорий.</div>
+            @endforelse
+        </div>
+    </section>
+
+    {{-- 06 / IMAGE BREAK --}}
+    <section class="editorial-image-break">
+        <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85"
+            alt="Детали современного интерьера"
+        >
+        <div class="image-break-overlay">
+            <span>МЕСТО ДЛЯ ВАШИХ ИДЕЙ</span>
+            <h2>СОЗДАВАЙТЕ<br>СВОЁ.</h2>
+            <a href="{{ route('register') }}">РАЗМЕСТИТЬ ЗАЯВКУ ↗</a>
+        </div>
+        <span class="image-break-index">МД / 06</span>
+    </section>
+
+    {{-- 07 / EXECUTORS --}}
+    <section class="editorial-executors">
+        <div class="editorial-section-label">
+            <span>07 / СПЕЦИАЛИСТЫ</span>
+            <a href="{{ route('executors.index') }}">ВСЕ ИСПОЛНИТЕЛИ ↗</a>
+        </div>
+
+        <div class="editorial-heading-row">
+            <h2>ЛЮДИ,<br><span>КОТОРЫЕ УМЕЮТ.</span></h2>
+            <p>Специалисты, готовые взяться за вашу задачу.</p>
+        </div>
+
+        <div class="editorial-executor-grid">
+            @forelse($popularExecutors as $index => $ex)
+                <article class="editorial-executor">
+                    <div class="executor-topline">
+                        <span>СПЕЦИАЛИСТ / {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                        <span>★ {{ $ex->averageRating() }}</span>
                     </div>
-                    <div class="mb-3 d-flex align-items-center gap-2">
-                        <span class="badge bg-warning">★ {{ $ex->averageRating() }}</span>
-                        <span class="md-tag">{{ $ex->completedOrdersCount() }} заказов</span>
+
+                    <div class="executor-avatar">
+                        {{ mb_substr($ex->fio, 0, 1) }}
                     </div>
-                    <p class="small text-muted mb-3">
-                        {{ \Illuminate\Support\Str::limit($ex->description ?: 'Специалист платформы МастерДом', 95) }}
+
+                    <h3>{{ $ex->fio }}</h3>
+                    <div class="executor-city">{{ $ex->city }}</div>
+
+                    <p>
+                        {{ \Illuminate\Support\Str::limit($ex->description ?: 'Специалист платформы МастерДом', 110) }}
                     </p>
-                    <a href="{{ route('executors.show', $ex) }}" class="btn btn-outline-primary btn-sm mt-auto align-self-start">Профиль →</a>
-                </div>
-            </div>
-        @empty
-            <div class="p-3 text-muted">Исполнителей пока нет.</div>
-        @endforelse
-    </div>
 
-    <div class="d-flex justify-content-between align-items-end mb-3">
-        <div>
-            <div class="section-kicker">Свежие задачи</div>
-            <h2 class="mb-0">ОТКРЫТЫЕ ЗАЯВКИ</h2>
+                    <div class="executor-bottom">
+                        <span>{{ $ex->completedOrdersCount() }} ЗАКАЗОВ</span>
+                        <a href="{{ route('executors.show', $ex) }}">ПРОФИЛЬ ↗</a>
+                    </div>
+                </article>
+            @empty
+                <div class="editorial-empty">Исполнителей пока нет.</div>
+            @endforelse
+
+            <a href="{{ route('executors.index') }}" class="editorial-executor-feature">
+                <div class="executor-feature-content">
+                    <div class="executor-feature-label">
+                        <span>МАСТЕРА / КАТАЛОГ</span>
+                        <span>04 — ∞</span>
+                    </div>
+
+                    <div class="executor-feature-main">
+                        <span class="executor-feature-kicker">ИЩЕМ СВОИХ ЛЮДЕЙ</span>
+                        <h3>ВАШ МАСТЕР<br>УЖЕ ЗДЕСЬ<span>.</span></h3>
+                        <p>
+                            Откройте каталог специалистов, изучите профили
+                            и найдите человека для своего проекта.
+                        </p>
+                        <span class="executor-feature-link">
+                            ВСЕ ИСПОЛНИТЕЛИ <b>↗</b>
+                        </span>
+                    </div>
+
+                    <span class="executor-feature-index">МД / 07</span>
+                </div>
+            </a>
         </div>
-        <a href="{{ route('register') }}" class="mono small">Разместить заявку →</a>
-    </div>
+    </section>
 
-    <div class="md-grid md-grid-3">
-        @forelse($latestOrders as $order)
-            <div class="card h-100">
-                <div class="card-body d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="md-tag">{{ $order->category->name }}</span>
-                        <span class="badge bg-success">Открыта</span>
-                    </div>
-                    <h5 class="mb-2">{{ $order->title }}</h5>
-                    <p class="small text-muted mb-3">{{ \Illuminate\Support\Str::limit($order->description, 95) }}</p>
-                    <div class="mt-auto d-flex justify-content-between align-items-center small">
-                    <span class="mono fw-bold" style="color:var(--flame-bright);">
-                        {{ number_format($order->budget_min, 0, ',', ' ') }}–{{ number_format($order->budget_max, 0, ',', ' ') }} ₽
-                    </span>
-                        <span class="text-dim">{{ $order->created_at->diffForHumans() }}</span>
-                    </div>
+    {{-- 08 / FOR WHOM --}}
+    <section class="editorial-audience">
+        <div class="editorial-section-label">
+            <span>08 / СООБЩЕСТВО</span>
+            <span>ОДНА ПЛАТФОРМА — ДВЕ СТОРОНЫ</span>
+        </div>
+
+        <div class="audience-grid">
+            <article class="audience-card audience-customer">
+                <div class="audience-card-top">
+                    <span>ДЛЯ ЗАКАЗЧИКОВ</span>
+                    <span>01 / 02</span>
                 </div>
-            </div>
-        @empty
-            <div class="p-3 text-muted">Открытых заявок пока нет.</div>
-        @endforelse
-    </div>
+
+                <div class="audience-card-content">
+                    <span class="audience-symbol">⌂</span>
+                    <h3>ЕСТЬ<br>ЗАДАЧА?</h3>
+                    <p>
+                        Опишите, что нужно сделать, найдите специалиста
+                        и выберите подходящее предложение.
+                    </p>
+                    <a href="{{ route('register') }}">
+                        СОЗДАТЬ ЗАЯВКУ <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="audience-card audience-executor">
+                <div class="audience-card-top">
+                    <span>ДЛЯ МАСТЕРОВ</span>
+                    <span>02 / 02</span>
+                </div>
+
+                <div class="audience-card-content">
+                    <span class="audience-symbol">✳</span>
+                    <h3>ГОТОВЫ<br>К РАБОТЕ?</h3>
+                    <p>
+                        Покажите свои навыки, находите новые заказы
+                        и развивайте профессиональный профиль.
+                    </p>
+                    <a href="{{ route('register') }}">
+                        СТАТЬ ИСПОЛНИТЕЛЕМ <span>↗</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    {{-- 09 / ORDERS --}}
+    <section class="editorial-orders">
+        <div class="editorial-section-label">
+            <span>09 / АКТИВНОСТЬ</span>
+            <span>ПОСЛЕДНИЕ ЗАДАЧИ</span>
+        </div>
+
+        <div class="editorial-heading-row">
+            <h2>ОТКРЫТЫЕ<br><span>ЗАЯВКИ.</span></h2>
+            <a href="{{ route('register') }}" class="editorial-text-link">
+                ЕСТЬ ЗАДАЧА? СОЗДАЙТЕ ЗАЯВКУ ↗
+            </a>
+        </div>
+
+        <div class="editorial-order-list">
+            @forelse($latestOrders as $index => $order)
+                <article class="editorial-order">
+                    <span class="order-index">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+
+                    <div class="order-main">
+                        <span class="order-category">{{ $order->category->name }}</span>
+                        <h3>{{ $order->title }}</h3>
+                        <p>{{ \Illuminate\Support\Str::limit($order->description, 120) }}</p>
+                    </div>
+
+                    <div class="order-price">
+                        {{ number_format($order->budget_min, 0, ',', ' ') }}–{{ number_format($order->budget_max, 0, ',', ' ') }} ₽
+                    </div>
+
+                    <div class="order-date">
+                        {{ $order->created_at->diffForHumans() }}
+                    </div>
+                </article>
+            @empty
+                <div class="editorial-empty">Сейчас открытых заявок нет.</div>
+            @endforelse
+        </div>
+    </section>
+
+    {{-- 10 / FINAL CTA --}}
+    <section class="editorial-final">
+        <span>ВАШ СЛЕДУЮЩИЙ ПРОЕКТ НАЧИНАЕТСЯ ЗДЕСЬ</span>
+        <h2>ЕСТЬ ИДЕЯ?<br><span>ДАВАЙТЕ НАЧНЁМ.</span></h2>
+        <a href="{{ route('register') }}">СОЗДАТЬ ЗАЯВКУ <span>↗</span></a>
+        <div class="final-watermark">МД</div>
+    </section>
+
 @endsection

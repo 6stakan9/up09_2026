@@ -4,8 +4,12 @@
            href="{{ route('customer.dashboard') }}">Дашборд</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link {{ request()->routeIs('customer.orders.*') ? 'active' : '' }}"
+        <a class="nav-link {{ request()->routeIs('customer.orders.index', 'customer.orders.show', 'customer.orders.edit') ? 'active' : '' }}"
            href="{{ route('customer.orders.index') }}">Мои заявки</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('customer.orders.create') ? 'active' : '' }}"
+           href="{{ route('customer.orders.create') }}">Создать заявку</a>
     </li>
     <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('customer.appeals.*') ? 'active' : '' }}"

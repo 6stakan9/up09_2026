@@ -2,10 +2,15 @@
 @section('title', 'Мои обращения')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="mb-0">Мои обращения</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <div class="section-kicker">Кабинет заказчика</div>
+            <h1 class="mb-0">Мои обращения</h1>
+        </div>
         <a href="{{ route('customer.appeals.create') }}" class="btn btn-primary">Создать обращение</a>
     </div>
+
+    @include('partials.customer-tabs')
 
     @forelse($appeals as $appeal)
         <div class="card mb-3">

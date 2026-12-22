@@ -3,12 +3,6 @@
 
 @section('content')
     <h1 class="mb-4">Кабинет заказчика</h1>
-    <ul class="nav nav-tabs mb-4">
-        <li class="nav-item"><a class="nav-link active" href="{{ route('customer.dashboard') }}">Дашборд</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ route('customer.orders.index') }}">Мои заявки</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ route('customer.orders.create') }}">Создать заявку</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ route('customer.profile.edit') }}">Профиль</a></li>
-    </ul>
     @include('partials.customer-tabs')
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
