@@ -35,7 +35,7 @@
 
             <div class="editorial-hero-image">
                 <img
-                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+                    src="{{ asset('images/masterdom/hero-interior.jpg') }}"
                     alt="Современный интерьер"
                 >
                 <div class="image-index">01 — 04 / INTERIOR</div>
@@ -263,7 +263,7 @@
     {{-- 06 / IMAGE BREAK --}}
     <section class="editorial-image-break">
         <img
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85"
+            src="{{ asset('images/masterdom/interior-wide.jpg') }}"
             alt="Детали современного интерьера"
         >
         <div class="image-break-overlay">

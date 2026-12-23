@@ -2400,7 +2400,7 @@ p {
     position: absolute;
     inset: 0;
     z-index: -2;
-    background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85");
+    background-image: url("../images/masterdom/interior-wide.jpg");
     background-position: center 52%;
     background-size: cover;
     filter: grayscale(100%) brightness(.55);

@@ -1,0 +1,38 @@
+/* =========================================
+   MASTERDOM — WINTER SNOW
+   Падающий снег + сугробы внизу экрана
+   ========================================= */
+
+#winter-snow-canvas {
+    position: fixed;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: block;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    overflow: hidden;
+}
+
+/* Убираем старые стили накопления на блоках */
+
+.winter-snow-target,
+.winter-snow-cap,
+.winter-snow-clump {
+    display: none !important;
+}
+
+/* На мобильных устройствах снег немного компактнее */
+
+@media (max-width: 768px) {
+    #winter-snow-canvas {
+        z-index: 999;
+    }
+}
