@@ -14,8 +14,8 @@ class ExecutorProposalController extends Controller
     public function store(Request $request, Order $order)
     {
         $user = auth()->user();
+
         abort_unless($user->moderation_status === 'approved', 403, 'Профиль не прошёл модерацию');
-        abort_unless($order->status === 'open', 403, 'Заявка уже не открыта');
         abort_unless($order->status === 'open' && !$order->is_blocked, 403, 'Заявка уже не открыта');
 
         // Проверка: категория/подкатегория соответствует услугам исполнителя
@@ -45,7 +45,7 @@ class ExecutorProposalController extends Controller
             'comment' => ['nullable', 'string'],
         ]);
 
-        $proposal = Proposal::create([
+        Proposal::create([
             'order_id' => $order->id,
             'executor_id' => $user->id,
             'price' => $data['price'],
@@ -70,7 +70,8 @@ class ExecutorProposalController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Предложение отправлено');
+        return redirect()->route('executor.orders.available')
+            ->with('success', 'Предложение отправлено');
     }
 
     public function edit(Proposal $proposal)
@@ -95,7 +96,7 @@ class ExecutorProposalController extends Controller
 
         $proposal->update($data);
 
-        return redirect()->route('executor.orders.show_available', $proposal->order_id)
+        return redirect()->route('executor.orders.available')
             ->with('success', 'Предложение обновлено');
     }
 
